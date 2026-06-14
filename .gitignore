@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # DB
 *.db
+
+# Api
+api.http
