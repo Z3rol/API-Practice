@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using api.Data;
+using api.Dtos.Comment;
 using api.Interfaces;
 using api.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -35,7 +36,22 @@ namespace api.Repository
             return commentModel;
         }
 
-        public async Task<Comment?> UpdateAsync(int id, );
+        public async Task<Comment?> UpdateAsync(int id, UpdateCommentRequestDto updateDto)
+        {
+            var existingComment = await _context.Comments.FirstOrDefaultAsync(x => x.Id == id);
+
+            if (existingComment == null)
+            {
+                return null;
+            }
+
+            existingComment.Title = updateDto.Title;
+            existingComment.Content = updateDto.Content;
+
+            await _context.SaveChangesAsync();
+            
+            return existingComment;
+        }
 
         public async Task<Comment?> DeleteAsync(int id)
         {
