@@ -50,7 +50,7 @@ namespace api.Controllers
             return CreatedAtAction(nameof(GetById), new { id = commentModel.Id }, commentModel.ToCommentDto());
         }
 
-        [HttpPut]
+        [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, UpdateCommentRequestDto updateDto)
         {
             var commentModel = await _commentRepo.UpdateAsync(id, updateDto);
@@ -61,6 +61,19 @@ namespace api.Controllers
             }
 
             return Ok(commentModel.ToCommentDto());
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var commentModel = await _commentRepo.DeleteAsync(id);
+
+            if (commentModel == null)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
         }
     }
 }
