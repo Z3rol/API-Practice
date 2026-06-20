@@ -15,9 +15,12 @@ namespace api.Controllers
     public class CommentController : ControllerBase
     {
         private readonly ICommentRepository _commentRepo;
-        public CommentController(ICommentRepository commentRepo)
+        private readonly IStockRepository _stockRepo;
+
+        public CommentController(ICommentRepository commentRepo, IStockRepository stockRepo)
         {
             _commentRepo = commentRepo;
+            _stockRepo = stockRepo;
         }
 
         [HttpGet]
@@ -45,6 +48,13 @@ namespace api.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateCommentRequestDto commentDto)
         {
+            var stockModel = await _stockRepo.GetByIdAsync(commentDto.StockId ?? 0);
+
+            if (stockModel == null)
+            {
+                return BadRequest("Stock does not exist");
+            }
+            
             var commentModel = commentDto.ToCommentFromCreateDto();
             await _commentRepo.CreateAsync(commentModel);
             return CreatedAtAction(nameof(GetById), new { id = commentModel.Id }, commentModel.ToCommentDto());
