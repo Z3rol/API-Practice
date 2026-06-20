@@ -49,5 +49,18 @@ namespace api.Controllers
             await _commentRepo.CreateAsync(commentModel);
             return CreatedAtAction(nameof(GetById), new { id = commentModel.Id }, commentModel.ToCommentDto());
         }
+
+        [HttpPut]
+        public async Task<IActionResult> Update(int id, UpdateCommentRequestDto updateDto)
+        {
+            var commentModel = await _commentRepo.UpdateAsync(id, updateDto);
+
+            if (commentModel == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(commentModel.ToCommentDto());
+        }
     }
 }
