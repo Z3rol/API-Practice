@@ -33,12 +33,13 @@ namespace api.Repository
         {
             await _context.Comments.AddAsync(commentModel);
             await _context.SaveChangesAsync();
+
             return commentModel;
         }
 
         public async Task<Comment?> UpdateAsync(int id, UpdateCommentRequestDto updateDto)
         {
-            var existingComment = await _context.Comments.FirstOrDefaultAsync(x => x.Id == id);
+            var existingComment = await _context.Comments.FirstOrDefaultAsync(i => i.Id == id);
 
             if (existingComment == null)
             {
@@ -55,7 +56,7 @@ namespace api.Repository
 
         public async Task<Comment?> DeleteAsync(int id)
         {
-            var commentModel = await _context.Comments.FirstOrDefaultAsync(x => x.Id == id);
+            var commentModel = await _context.Comments.FirstOrDefaultAsync(i => i.Id == id);
 
             if (commentModel == null)
             {
