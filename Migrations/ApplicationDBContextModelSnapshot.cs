@@ -78,11 +78,9 @@ namespace api.Migrations
 
             modelBuilder.Entity("api.Models.Comment", b =>
                 {
-                    b.HasOne("api.Models.Stock", "Stock")
+                    b.HasOne("api.Models.Stock", null)
                         .WithMany("Comments")
                         .HasForeignKey("StockId");
-
-                    b.Navigation("Stock");
                 });
 
             modelBuilder.Entity("api.Models.Stock", b =>
