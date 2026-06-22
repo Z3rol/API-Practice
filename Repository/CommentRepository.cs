@@ -37,17 +37,17 @@ namespace api.Repository
             return commentModel;
         }
 
-        public async Task<Comment?> UpdateAsync(int id, UpdateCommentRequestDto updateDto)
+        public async Task<Comment?> UpdateAsync(int id, Comment commentModel)
         {
-            var existingComment = await _context.Comments.FirstOrDefaultAsync(i => i.Id == id);
+            var existingComment = await _context.Comments.FindAsync(id);
 
             if (existingComment == null)
             {
                 return null;
             }
 
-            existingComment.Title = updateDto.Title;
-            existingComment.Content = updateDto.Content;
+            existingComment.Title = commentModel.Title;
+            existingComment.Content = commentModel.Content;
 
             await _context.SaveChangesAsync();
             
