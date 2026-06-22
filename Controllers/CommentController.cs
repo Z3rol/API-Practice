@@ -33,13 +33,13 @@ namespace api.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(int id)
+        public async Task<IActionResult> GetById([FromRoute] int id)
         {
             var comment = await _commentRepo.GetByIdAsync(id);
 
             if (comment == null)
             {
-                return NotFound();
+                return NotFound("Comment not found");
             }
 
             return Ok(comment.ToCommentDto());
@@ -73,13 +73,13 @@ namespace api.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> Delete([FromRoute] int id)
         {
             var commentModel = await _commentRepo.DeleteAsync(id);
 
             if (commentModel == null)
             {
-                return NotFound();
+                return NotFound("Comment not found");
             }
 
             return NoContent();
