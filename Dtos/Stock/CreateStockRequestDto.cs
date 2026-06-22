@@ -12,7 +12,7 @@ namespace api.Dtos.Stock
         [MaxLength(10, ErrorMessage = "Symbol cannot be over 10 characters")]
         public string Symbol { get; set; } = "";
         [Required]
-        [MaxLength(10, ErrorMessage = "Symbol cannot be over 10 characters")]
+        [MaxLength(10, ErrorMessage = "CompanyName cannot be over 10 characters")]
         public string CompanyName { get; set; } = "";
         [Required]
         [Range(1, 1000000000)]
