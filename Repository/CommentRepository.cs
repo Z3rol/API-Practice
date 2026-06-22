@@ -56,7 +56,7 @@ namespace api.Repository
 
         public async Task<Comment?> DeleteAsync(int id)
         {
-            var commentModel = await _context.Comments.FirstOrDefaultAsync(i => i.Id == id);
+            var commentModel = await _context.Comments.FindAsync(id);
 
             if (commentModel == null)
             {
