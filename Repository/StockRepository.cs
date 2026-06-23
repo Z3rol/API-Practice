@@ -24,6 +24,7 @@ namespace api.Repository
         {
             var stocks = _context.Stocks.Include(c => c.Comments).AsQueryable();
 
+            // Search
             if (!string.IsNullOrWhiteSpace(query.CompanyName))
             {
                 stocks = stocks.Where(s => s.CompanyName.Contains(query.CompanyName));
@@ -34,6 +35,7 @@ namespace api.Repository
                 stocks = stocks.Where(s => s.Symbol.Contains(query.Symbol));
             }
 
+            // Sort
             if (!string.IsNullOrWhiteSpace(query.SortBy))
             {
                 if (query.SortBy.Equals("Symbol", StringComparison.OrdinalIgnoreCase))
@@ -47,7 +49,10 @@ namespace api.Repository
                 }
             }
 
-            return await stocks.ToListAsync();
+            // Pagination
+            var skipNum = (query.PageNumber - 1) * query.PageSize;
+
+            return await stocks.Skip(skipNum).Take(query.PageSize).ToListAsync(); 
         }
         
         public async Task<Stock?> GetByIdAsync(int id)
