@@ -11,6 +11,6 @@ namespace api.Models
         public string Title { get; set; } = "";
         public string Content { get; set; } = "";
         public DateTime CreatedOn { get; set; } = DateTime.Now;
-        public int? StockId { get; set; }
+        public int StockId { get; set; }
     }
 }

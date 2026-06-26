@@ -238,7 +238,7 @@ namespace api.Migrations
                     b.Property<DateTime>("CreatedOn")
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("StockId")
+                    b.Property<int>("StockId")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Title")
@@ -339,7 +339,9 @@ namespace api.Migrations
                 {
                     b.HasOne("api.Models.Stock", null)
                         .WithMany("Comments")
-                        .HasForeignKey("StockId");
+                        .HasForeignKey("StockId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("api.Models.Stock", b =>
