@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using api.Data;
+using api.Dtos.Stock;
 using api.Interfaces;
 using api.Mappers;
 using api.Models;
@@ -18,12 +19,13 @@ namespace api.Repository
             _context = context;
         }
 
-        public async Task<List<Stock>> GetUserPortfolio(AppUser user)
+        public async Task<List<StockDto>> GetUserPortfolio(AppUser user)
         {
             return await _context.Portfolios
                 .Where(u => u.AppUserId == user.Id)
                 .Include(p => p.Stock)
-                .Select(stock => stock.ToStockFromPortfolio())
+                .ThenInclude(p => p.Comments)
+                .Select(stock => stock.ToStockDtoFromPortfolio())
                 .ToListAsync();
         }
 
