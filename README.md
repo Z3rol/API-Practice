@@ -1,7 +1,7 @@
 ## Stock Market API
 
 This is a RESTful API built with ASP.NET Core and Entity Framework Core. 
-I built this project alongside a tutorial to establish a strong foundation in backend C# architecture before moving on to independent projects.
+I built this project alongside a tutorial to gain a foundational understanding of C# backend development before starting to develop my own projects.
 
 ## Tech Stack
 * **Framework:** ASP.NET Core Web API (.NET 10)
