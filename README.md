@@ -12,4 +12,7 @@ I built this project alongside a tutorial to gain a foundational understanding o
 * Configure **One-to-Many** and **Many-to-Many** database relationships using EF Core.
 * Use **DTOs** and Mappers to prevent infinite loops and protect data.
 * Implement **Repository Pattern** and Dependency Injection to keep controllers clean.
-* Secure endpoints using JWT authentication.
+* Secure endpoints using **JWT authentication**.
+
+## Acknowledgments
+The foundational architecture of this project was built by following the **ASP.NET Web API .NET 8 Tutorial 2024** by **Teddy Smith**(https://www.youtube.com/playlist?list=PL82C6-O4XrHfrGOCPmKmwTO7M0avXyQKc). Since it used an older version of .NET i came across a few problems, which i successfully fixed. Then improved a couple of DTOs, removed some of redudant code and moved a few methods to a different file to keep repositories a little more clean.
