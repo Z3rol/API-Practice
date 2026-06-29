@@ -62,5 +62,23 @@ namespace api.Controllers
 
             return Created();
         }
+
+        [HttpDelete]
+        [Authorize]
+        public async Task<IActionResult> DeletePortfolio(string symbol)
+        {
+            var userName = User.GetUserName();
+            var appUser = await _userManager.FindByNameAsync(userName);
+            
+            var userPortfolio = await _portfolioRepo.GetUserPortfolio(appUser);
+
+            var stockExists = userPortfolio.Any(s => s.Symbol.ToLower() == symbol.ToLower());
+
+            if (!stockExists)
+                return BadRequest("Stock is not in your portfolio");
+
+            await _portfolioRepo.DeleteAsync(appUser, symbol);
+            return Ok();
+        }
     }
 }
