@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using api.Extencions;
+using api.Extensions;
 using api.Interfaces;
 using api.Models;
 using api.Repository;

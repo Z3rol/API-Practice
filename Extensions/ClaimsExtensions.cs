@@ -4,9 +4,9 @@ using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 
-namespace api.Extencions
+namespace api.Extensions
 {
-    public static class ClaimsExtencions
+    public static class ClaimsExtensions
     {
         public static string GetUserName(this ClaimsPrincipal user)
         {
